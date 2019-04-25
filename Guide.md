@@ -21,7 +21,7 @@ When function `type` is now called subtofunc will call `f(event, ...)`
   * ``event.source`` : `string`, name of the file the function was called from
   * ``event.line`` : `int`, line the function was called from
   * ``event.locals`` : `table` contains all local fields of the callers scope
-* ``...`` : returns the parameters entered into the initial function
+  * ``event.args`` : `table` contains the parameters entered into the initial function
 
 
 
@@ -72,11 +72,11 @@ This functionality may also be used to modify objects in ``event.locals`` which 
 
 
 
-### parameters
-subtofunc will also pass the subscribed to functions parameters to the subscriber. They will be passed after the event.
+### parameters/ args
+subtofunc will also pass the subscribed to functions parameters to the subscriber inside of the event.
 ```
-function f(event, argone, argtwo, argthree)
- print(argone .. argtwo .. argthree)
+function f(event)
+ print(event.args[1] .. event.args[2] .. event.args[3])
 end
  
 subttofunc("somefunction", f, false, 5)
@@ -84,3 +84,5 @@ subttofunc("somefunction", f, false, 5)
 somefunction(1, 2, 3, 4)
 ```
 In this example f will print ``123`` before ``somefunction`` is executed.
+
+If the parameters inside ``event.args`` are modified then the original function will be executed using them as well. You could even append new arguments, but they would probably just be discarded.
