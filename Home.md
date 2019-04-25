@@ -9,7 +9,7 @@ subtofunc wraps desired functions in a new function that executes a list of even
 * your function can receive parameters passed into the initial function
 * you may modify the return values of the initial funcition
 * your function will also receive an event containing the following:
-* * "canceled" boolean to signal other subscribers that the event has been canceled
-* * "canceloriginal" boolean which will make the initial function not be executed if **true**
-* * source and line the function has been called from
-* * table containing all local fields of the caller function
+  * "canceled" boolean to signal other subscribers that the event has been canceled
+  * "canceloriginal" boolean which will make the initial function not be executed if **true**
+  * source and line the function has been called from
+  * table containing all local fields of the caller function
