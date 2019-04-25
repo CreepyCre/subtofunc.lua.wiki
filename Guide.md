@@ -9,6 +9,8 @@ subtofunc(subto, subscriber, post, priority)
 * ``priority`` : `int`, specifies the priority of the subscription. Higher number = higher priority. subscribed functions with higher priority will be executed first
 
 
+
+
 ## Working with the event and function parameters
 Say function `f` is subscribed to `type`
 When function `type` is now called subtofunc will call `f(event, ...)`
@@ -20,6 +22,8 @@ When function `type` is now called subtofunc will call `f(event, ...)`
   * ``event.line`` : `int`, line the function was called from
   * ``event.locals`` : `table` contains all local fields of the callers scope
 * ``...`` : returns the parameters entered into the initial function
+
+
 
 ### Canceling events
 To cancel an event you can just set ``event.canceled = true`` on the event passed into your subscriber. You will however have to check for yourself wether an event has been canceled, e.g.:
@@ -41,11 +45,15 @@ end
 
 To cancel the initial function just set ``event.canceloriginal = true``
 
+
+
 ### source and line
 ``event.source`` contains the source file the function was called from in format ``@filename.lua`` as a string
 ``event.line`` contains the specific line the function was called from as an integer
 
 They are supposed to be used to run code in your subscriber depending on where the function has been called from. This allows for injecting functions at basically any point in the code.
+
+
 
 ### locals
 ``event.locals`` contains all local fields of the callers scope.
@@ -61,6 +69,8 @@ somefunction()
 ```
 ``f`` will now print ``9`` when ``somefunction`` is executed. 
 This functionality may also be used to modify objects in ``event.locals`` which are stored by reference.
+
+
 
 ### parameters
 subtofunc will also pass the subscribed to functions parameters to the subscriber. They will be passed after the event.
