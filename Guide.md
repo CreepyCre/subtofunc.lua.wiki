@@ -13,7 +13,7 @@ subtofunc(subto, subscriber, post, priority)
 
 ## Working with the event and function parameters
 Say function `f` is subscribed to `type`
-When function `type` is now called subtofunc will call `f(event, ...)`
+When function `type` is now called subtofunc will call `f(event)`
 
 * ``event`` : ``Event``, contains important information.
   * ``event.canceled`` : `boolean`, specifies wether the event is set to be canceled
