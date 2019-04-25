@@ -6,7 +6,7 @@ subtofunc wraps desired functions in a new function that executes a list of even
 
 ## What does it do?
 * make your function execute before/after a function of your choice
-* your function can receive parameters passed into the initial function
+* your function can receive parameters passed into the initial function and modify them
 * you may modify the return values of the initial funcition
 * your function will also receive an event containing the following:
   * "canceled" boolean to signal other subscribers that the event has been canceled
